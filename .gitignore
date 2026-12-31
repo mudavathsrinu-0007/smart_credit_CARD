@@ -1,0 +1,28 @@
+# Unused starter scaffold
+com.smartcredit/
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+
+# Build & dependencies
+target/
+node_modules/
+dist/
+dist-ssr/
+
+# Test & Playwright artifacts
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+coverage/
+
+# IDE & OS files
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+*.log
