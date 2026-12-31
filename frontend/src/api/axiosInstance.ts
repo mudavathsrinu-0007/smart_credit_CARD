@@ -56,13 +56,27 @@ axiosInstance.interceptors.response.use(
 
 export function extractApiError(err: unknown): ErrorResponse {
   if (axios.isAxiosError<ErrorResponse>(err)) {
-    if (err.response?.data) {
-      return err.response.data;
+    const responseData = err.response?.data;
+    if (
+      responseData &&
+      typeof responseData === 'object' &&
+      typeof responseData.message === 'string'
+    ) {
+      return {
+        ...responseData,
+        status: responseData.status ?? err.response?.status ?? 0,
+        code:
+          typeof responseData.code === 'string'
+            ? responseData.code
+            : 'UNKNOWN_ERROR',
+      };
     }
     return {
       status: err.response?.status ?? 0,
-      code: 'NETWORK_ERROR',
-      message: 'Unable to reach the SmartCredit server. Please try again.',
+      code: err.response ? 'UNKNOWN_ERROR' : 'NETWORK_ERROR',
+      message: err.response
+        ? 'The SmartCredit server returned an invalid error response.'
+        : 'Unable to reach the SmartCredit server. Please try again.',
     };
   }
   return {
